@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --lk-maroon: #490514;
+  --lk-maroon-dark: #2e030c;
+  --lk-ivory: #fdeed6;
+  --lk-white: #ffffff;
+  --lk-black: #0e0e0e;
+  --lk-grey-100: #f7f5f3;
+  --lk-grey-200: #e5e0db;
+  --lk-grey-400: #8a837d;
+  --lk-grey-500: #6b6560;
+  --lk-grey-700: #3d3834;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--lk-white);
+  color: var(--lk-black);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--lk-white);
+  color: var(--lk-black);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--lk-maroon);
+  outline-offset: 2px;
+}
+
+.on-maroon :where(a:any-link, button, input):focus-visible {
+  outline-color: var(--lk-ivory);
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(14, 14, 14, 0.55);
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lk-drawer[open] {
+    animation: lk-slide-in-right 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  dialog.lk-drawer-left[open] {
+    animation: lk-slide-in-left 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  dialog.lk-modal[open] {
+    animation: lk-fade-in 200ms ease-out;
+  }
+}
+
+@keyframes lk-slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lk-slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lk-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }

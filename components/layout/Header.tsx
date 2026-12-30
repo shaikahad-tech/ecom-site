@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Heart,
-  MapPin,
   Menu,
   Search,
   ShoppingBag,
@@ -50,7 +49,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 shadow-sm">
+    <header className="sticky top-0 z-40 bg-[var(--lk-white)] text-[var(--lk-maroon)]">
       <a
         href="#main-content"
         className="visually-hidden fixed left-4 top-4 z-50 bg-[var(--lk-ivory)] px-4 py-2 text-xs font-medium uppercase tracking-widest text-[var(--lk-maroon)]"
@@ -58,67 +57,27 @@ export function Header() {
         Skip to main content
       </a>
 
-      {/* Top Utility Bar */}
-      <div className="on-maroon hidden bg-[var(--lk-maroon-dark)] text-[var(--lk-ivory)]/85 sm:block">
-        <div className="mx-auto flex h-8 max-w-[1400px] items-center justify-between px-4 text-[11px] tracking-[0.14em] sm:px-6 lg:px-8">
-          <p>
-            Complimentary express shipping on orders above ₹15,000 · 14-day
-            returns
-          </p>
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3 w-3" aria-hidden="true" />
-              Mumbai · New Delhi · Bengaluru
-            </span>
-            <span className="font-medium text-[var(--lk-ivory)]">INR ₹</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main E-Commerce Header */}
-      <div className="on-maroon bg-[var(--lk-maroon)] text-[var(--lk-ivory)]">
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:gap-8 lg:px-8">
-          {/* Left: Hamburger + Logo */}
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center text-[var(--lk-ivory)] lg:hidden"
-            >
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            </button>
-
-            <Link
-              href="/"
-              aria-label="LOWKEY Home"
-              className="flex shrink-0 items-center bg-[var(--lk-maroon)]"
-            >
-              <Image
-                src="/lowkey-logo.jpg"
-                alt="LOWKEY"
-                width={150}
-                height={100}
-                loading="eager"
-                className="h-12 w-auto object-contain sm:h-14"
-              />
-            </Link>
-          </div>
-
-          {/* Center: Inline Instant Search Bar */}
-          <div className="relative hidden max-w-2xl flex-1 md:block">
+      <p className="bg-[var(--lk-maroon)] py-2 text-center text-xs tracking-wide text-[var(--lk-white)]">
+        Complimentary shipping above ₹15,000 &nbsp; · &nbsp; 14-day returns
+      </p>
+      <div className="mx-auto flex h-16 max-w-[1480px] items-center justify-between px-3 sm:h-20 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12">
+        <nav aria-label="Main" className="flex items-center gap-5 xl:gap-8">
+          <button type="button" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation menu" className="grid size-10 place-items-center">
+            <Menu size={22} aria-hidden="true" />
+          </button>
+          {SUBNAV_LINKS.slice(0, 3).map(({ href, label }) => (
+            <Link key={href} href={href} className="hidden text-sm underline-offset-4 hover:underline lg:block">{label}</Link>
+          ))}
+        </nav>
+        <Link href="/" aria-label="LOWKEY Home" className="font-serif text-3xl tracking-[0.13em] sm:text-4xl lg:text-[42px]">LOWKEY</Link>
+        <div className="flex items-center justify-end gap-1 sm:gap-4 lg:gap-6">
+          <div className="relative hidden w-48 xl:w-60 lg:block">
             <search>
-              <form
-                onSubmit={handleSearchSubmit}
-                className="flex h-10 items-center bg-[var(--lk-white)] text-[var(--lk-black)]"
-              >
+              <form onSubmit={handleSearchSubmit} className="flex h-10 items-center border-b border-[var(--lk-grey-400)] focus-within:border-[var(--lk-maroon)]">
+                <button type="submit" aria-label="Search" className="p-2"><Search size={19} aria-hidden="true" /></button>
                 <label htmlFor="header-search" className="visually-hidden">
                   Search outerwear, tailoring, knitwear, and leather goods
                 </label>
-                <Search
-                  className="ml-3.5 h-4 w-4 shrink-0 text-[var(--lk-grey-500)]"
-                  aria-hidden="true"
-                />
                 <input
                   id="header-search"
                   type="search"
@@ -126,20 +85,14 @@ export function Header() {
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search coats, cashmere, trousers, leather goods..."
-                  className="h-full w-full bg-transparent px-3 text-sm text-[var(--lk-black)] placeholder:text-[var(--lk-grey-500)] focus:outline-none"
+                  placeholder="Search"
+                  className="h-full min-w-0 w-full bg-transparent px-3 text-sm text-[var(--lk-black)] placeholder:text-[var(--lk-grey-500)] focus:outline-none"
                 />
-                <button
-                  type="submit"
-                  className="h-full shrink-0 bg-[var(--lk-black)] px-5 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--lk-white)] transition-colors hover:bg-[var(--lk-maroon-dark)]"
-                >
-                  Search
-                </button>
               </form>
             </search>
 
             {searchFocused && searchQuery.trim().length > 0 && (
-              <div className="absolute inset-x-0 top-full z-50 border border-t-0 border-[var(--lk-grey-200)] bg-[var(--lk-white)] text-[var(--lk-black)] shadow-xl">
+              <div className="absolute right-0 w-96 top-full z-50 border border-t-0 border-[var(--lk-grey-200)] bg-[var(--lk-white)] text-[var(--lk-black)] shadow-xl">
                 {suggestions.length === 0 ? (
                   <p className="px-4 py-4 text-sm text-[var(--lk-grey-500)]">
                     No pieces found for &ldquo;{searchQuery.trim()}&rdquo;.
@@ -193,33 +146,27 @@ export function Header() {
               </div>
             )}
           </div>
-
-          {/* Right: Structured Utility Actions */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-5">
             <Link
               href="/search"
               aria-label="Search collection"
-              className="inline-flex h-10 w-10 items-center justify-center text-[var(--lk-ivory)] md:hidden"
+              className="grid size-9 place-items-center lg:hidden"
             >
-              <Search className="h-[18px] w-[18px]" aria-hidden="true" />
+              <Search className="size-5" aria-hidden="true" />
             </Link>
 
             <Link
               href="/wishlist"
               aria-label={`Wishlist (${isHydrated ? wishlist.length : 0} items)`}
               aria-current={pathname === "/wishlist" ? "page" : undefined}
-              className="relative inline-flex items-center gap-2 px-1 py-2 text-[var(--lk-ivory)]/90 transition-colors hover:text-[var(--lk-ivory)]"
+              className="grid size-9 place-items-center"
             >
               <span className="relative inline-flex">
-                <Heart className="h-[18px] w-[18px]" aria-hidden="true" />
+                <Heart className="size-5" aria-hidden="true" />
                 {isHydrated && wishlist.length > 0 && (
                   <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center bg-[var(--lk-ivory)] px-1 text-[10px] font-semibold text-[var(--lk-maroon)]">
                     {wishlist.length}
                   </span>
                 )}
-              </span>
-              <span className="hidden text-xs uppercase tracking-[0.14em] lg:inline">
-                Saved
               </span>
             </Link>
 
@@ -227,59 +174,21 @@ export function Header() {
               type="button"
               onClick={openCartDrawer}
               aria-label={`Open bag (${isHydrated ? summary.itemCount : 0} items)`}
-              className="relative inline-flex items-center gap-2.5 border border-[var(--lk-ivory)]/35 bg-[var(--lk-maroon-dark)]/40 px-3 py-2 text-[var(--lk-ivory)] transition-colors hover:bg-[var(--lk-maroon-dark)]"
+              className="grid size-9 place-items-center"
             >
               <span className="relative inline-flex">
-                <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />
+                <ShoppingBag className="size-5" aria-hidden="true" />
                 {isHydrated && summary.itemCount > 0 && (
                   <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center bg-[var(--lk-ivory)] px-1 text-[10px] font-semibold text-[var(--lk-maroon)]">
                     {summary.itemCount}
                   </span>
                 )}
               </span>
-              <span className="hidden text-xs font-medium tracking-[0.12em] sm:inline">
-                {isHydrated && summary.subtotal > 0
-                  ? formatINR(summary.subtotal)
-                  : "BAG"}
-              </span>
             </button>
-          </div>
         </div>
       </div>
 
-      {/* Organized Category Navigation Strip */}
-      <nav
-        aria-label="Category departments"
-        className="border-b border-[var(--lk-grey-200)] bg-[var(--lk-white)]"
-      >
-        <div className="mx-auto flex h-11 max-w-[1400px] items-center gap-4 overflow-x-auto px-4 sm:px-6 lg:justify-between lg:px-8">
-          <ul className="flex shrink-0 items-center gap-5">
-            {SUBNAV_LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <li key={link.href} className="shrink-0">
-                  <Link
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`whitespace-nowrap text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:text-[var(--lk-maroon)] ${
-                      active
-                        ? "text-[var(--lk-maroon)] underline decoration-2 underline-offset-[10px]"
-                        : "text-[var(--lk-grey-700)]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <span className="hidden shrink-0 text-[11px] uppercase tracking-[0.16em] text-[var(--lk-grey-500)] xl:inline">
-            Small-Batch · Natural Fibres
-          </span>
-        </div>
-      </nav>
-
-      {/* Mobile Navigation Drawer */}
+      {/* Navigation Drawer */}
       <ModalDialog
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
@@ -303,7 +212,7 @@ export function Header() {
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 py-6">
+          <nav aria-label="All departments" className="flex-1 overflow-y-auto px-6 py-6">
             <ul className="divide-y divide-[var(--lk-ivory)]/10">
               {SUBNAV_LINKS.map((link) => (
                 <li key={link.href}>

@@ -26,7 +26,7 @@ const DEPARTMENT_TILES = [
     name: "Tailoring",
     count: PRODUCTS.filter((p) => p.category === "Tailoring").length,
     subtitle: "Barathea blazers & pleated trousers",
-    image: "/images/v2/lk-ivory-trousers.jpg",
+    image: "/images/v2/lk-blazer-sleeves.jpg",
     href: "/shop?category=Tailoring",
   },
   {
@@ -40,7 +40,7 @@ const DEPARTMENT_TILES = [
     name: "Accessories",
     count: PRODUCTS.filter((p) => p.category === "Accessories").length,
     subtitle: "Calfskin totes, belts & eyewear",
-    image: "/images/v2/lk-sunglasses.jpg",
+    image: "/images/v2/lk-oxblood-tote.jpg",
     href: "/shop?category=Accessories",
   },
 ];
@@ -84,150 +84,27 @@ export default function HomePage() {
   ).slice(0, 4);
 
   return (
-    <div className="bg-[var(--lk-grey-100)]">
-      {/* Dense 12-Col Bento Hero */}
-      <section className="mx-auto max-w-[1400px] px-4 pt-5 sm:px-6 lg:px-8">
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="relative flex min-h-[420px] items-end overflow-hidden bg-[var(--lk-maroon-dark)] lg:col-span-8 lg:min-h-[520px]">
-            <Image
-              src="/images/v2/lk-hero-rack.jpg"
-              alt="Curated LOWKEY neutral wool coats and knitwear arranged on a minimal rack"
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              className="object-cover object-center opacity-85"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[var(--lk-maroon-dark)]/92 via-[var(--lk-maroon-dark)]/48 to-transparent"
-            />
-            <div className="on-maroon relative z-10 max-w-xl p-6 sm:p-10">
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[var(--lk-ivory)]/90">
-                <SparkleAccent className="h-3 w-3" />
-                <span>Collection 04 · Small Batch</span>
-              </div>
-              <h1 className="mt-3 font-serif text-4xl leading-[1.06] text-[var(--lk-ivory)] sm:text-5xl lg:text-6xl">
-                Quiet form, enduring cloth.
-              </h1>
-              <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[var(--lk-ivory)]/90">
-                Architectural outerwear, soft-shouldered tailoring, and
-                Mongolian cashmere engineered to outlast seasons.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/shop"
-                  className="inline-flex items-center gap-2.5 bg-[var(--lk-ivory)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--lk-maroon)] transition-colors hover:bg-[var(--lk-white)]"
-                >
-                  <span>Explore Collection</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1">
-            <Link
-              href="/shop?category=Tailoring"
-              className="group relative flex min-h-[210px] items-end overflow-hidden bg-[var(--lk-black)] lg:min-h-[252px]"
-            >
-              <Image
-                src="/images/v2/lk-blazer-sleeves.jpg"
-                alt="Charcoal tailored wool suit jacket sleeves with horn buttons"
-                fill
-                loading="eager"
-                sizes="(max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[var(--lk-black)]/85 via-[var(--lk-black)]/25 to-transparent"
-              />
-              <div className="relative z-10 p-5 text-[var(--lk-white)]">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--lk-white)]/80">
-                  Signature Suiting
-                </p>
-                <h2 className="mt-1 font-serif text-2xl">Tailoring</h2>
-                <span className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] underline underline-offset-4">
-                  Shop Now
-                </span>
-              </div>
-            </Link>
-
-            <Link
-              href="/shop?category=Accessories"
-              className="group relative flex min-h-[210px] items-end overflow-hidden bg-[var(--lk-maroon-dark)] lg:min-h-[252px]"
-            >
-              <Image
-                src="/images/v2/lk-oxblood-tote.jpg"
-                alt="Oxblood full-grain calfskin structured tote bag on stone plinth"
-                fill
-                loading="eager"
-                sizes="(max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[var(--lk-maroon-dark)]/85 via-[var(--lk-maroon-dark)]/20 to-transparent"
-              />
-              <div className="relative z-10 p-5 text-[var(--lk-ivory)]">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--lk-ivory)]/80">
-                  Italian Calfskin
-                </p>
-                <h2 className="mt-1 font-serif text-2xl">Leather Goods</h2>
-                <span className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] underline underline-offset-4">
-                  Shop Now
-                </span>
-              </div>
-            </Link>
-          </div>
+    <div className="bg-[var(--lk-white)]">
+      <section className="on-maroon relative flex min-h-[480px] items-center bg-[var(--lk-black)] text-[var(--lk-white)] md:min-h-[clamp(510px,45vw,690px)]">
+        <Image src="/images/v2/lk-hero-rack.jpg" alt="Neutral wool coats and knitwear on a rail" fill preload sizes="100vw" className="object-cover object-[55%_45%]" />
+        <div className="absolute inset-0 bg-linear-to-r from-[var(--lk-black)]/65 via-[var(--lk-black)]/55 to-[var(--lk-black)]/45 md:via-[var(--lk-black)]/35 md:to-transparent" />
+        <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-16 lg:px-24">
+          <p className="text-xs font-medium uppercase tracking-[0.22em]">Autumn / Winter &nbsp; — &nbsp; Collection 04</p>
+          <h1 className="mt-5 font-serif text-6xl leading-[0.96] tracking-tight sm:text-8xl lg:text-[clamp(6rem,8vw,8rem)]">
+            The Layering<br /><em>Edit</em>
+          </h1>
+          <p className="mt-6 max-w-sm text-pretty leading-relaxed">Soft tailoring, wool coats and fine cashmere, made in small batches to wear together.</p>
+          <Link href="/shop" className="mt-8 inline-flex items-center gap-6 bg-[var(--lk-white)] px-6 py-4 text-xs font-medium uppercase tracking-[0.15em] text-[var(--lk-black)] hover:bg-[var(--lk-ivory)]">
+            Shop collection <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
-      {/* Service Guarantees Strip */}
-      <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 border border-[var(--lk-grey-200)] bg-[var(--lk-white)] lg:grid-cols-4 lg:divide-x lg:divide-[var(--lk-grey-200)]">
-          {GUARANTEES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="flex items-start gap-3.5 border-b border-r border-[var(--lk-grey-200)] p-4 last:border-r-0 lg:border-b-0 lg:border-r-0 lg:p-5"
-              >
-                <Icon
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lk-maroon)]"
-                  aria-hidden="true"
-                />
-                <div>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--lk-black)]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-0.5 text-xs text-[var(--lk-grey-500)]">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Department Tiles */}
-      <section className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between border-b border-[var(--lk-grey-200)] pb-3.5">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-maroon)]">
-              Shop by Department
-            </p>
-            <h2 className="mt-1 font-serif text-3xl text-[var(--lk-black)]">
-              The Wardrobe Pillars
-            </h2>
-          </div>
-          <Link
-            href="/shop"
-            className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-maroon)] hover:underline"
-          >
-            View All ({PRODUCTS.length})
+      <section className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-serif text-3xl sm:text-5xl">Shop by Category</h2>
+          <Link href="/shop" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest hover:underline">
+            View all <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
 
@@ -236,9 +113,9 @@ export default function HomePage() {
             <Link
               key={cat.name}
               href={cat.href}
-              className="group flex flex-col border border-[var(--lk-grey-200)] bg-[var(--lk-white)] transition-shadow hover:shadow-md"
+              className="group flex flex-col min-w-0"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--lk-grey-100)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--lk-grey-100)]">
                 <Image
                   src={cat.image}
                   alt={cat.name}
@@ -248,7 +125,7 @@ export default function HomePage() {
                   className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="flex items-center justify-between gap-2 p-4">
+              <div className="flex items-center justify-between gap-2 py-3">
                 <div>
                   <h3 className="font-serif text-xl text-[var(--lk-black)] group-hover:text-[var(--lk-maroon)]">
                     {cat.name}
@@ -257,7 +134,7 @@ export default function HomePage() {
                     {cat.subtitle}
                   </p>
                 </div>
-                <span className="shrink-0 bg-[var(--lk-grey-100)] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--lk-grey-700)]">
+                <span className="hidden sm:block shrink-0 bg-[var(--lk-grey-100)] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--lk-grey-700)]">
                   {cat.count}
                 </span>
               </div>
@@ -435,6 +312,34 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Service Guarantees Strip */}
+      <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 border border-[var(--lk-grey-200)] bg-[var(--lk-white)] lg:grid-cols-4 lg:divide-x lg:divide-[var(--lk-grey-200)]">
+          {GUARANTEES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="flex items-start gap-3.5 border-b border-r border-[var(--lk-grey-200)] p-4 last:border-r-0 lg:border-b-0 lg:border-r-0 lg:p-5"
+              >
+                <Icon
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lk-maroon)]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--lk-black)]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[var(--lk-grey-500)]">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 

@@ -12,6 +12,7 @@ import { CompareDrawer } from "@/components/product/CompareDrawer";
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });
@@ -57,7 +58,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable} h-full`}
+      className={`${cormorant.variable} ${inter.variable} h-full bg-[var(--lk-white)]`}
     >
       <body className="flex min-h-full flex-col">
         <StoreProvider>

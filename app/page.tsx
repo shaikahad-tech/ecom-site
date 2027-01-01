@@ -10,11 +10,9 @@ import {
 import { PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SparkleAccent } from "@/components/ui/SparkleAccent";
-import { SwooshDivider } from "@/components/ui/SwooshDivider";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { CatalogShowcase } from "@/components/home/CatalogShowcase";
 import { MotionChoreographer } from "@/components/home/MotionChoreographer";
-import { AtelierMarquee } from "@/components/home/AtelierMarquee";
 
 const DEPARTMENT_TILES = [
   {
@@ -71,20 +69,43 @@ const GUARANTEES = [
 ];
 
 const CRAFT_PILLARS = [
-  { title: "Grade-A Cashmere", detail: "12-gauge Inner Mongolian yarn, brushed lightly for warmth without bulk." },
-  { title: "Horn & Corozo", detail: "Every button is turned from natural horn, corozo nut, or mother-of-pearl." },
-  { title: "Numbered Batches", detail: "Produced in small atelier runs to preserve stitch tension and finish." },
-  { title: "Floating Canvas", detail: "Unpadded horsehair chest construction for natural drape and movement." },
+  {
+    title: "Grade-A Cashmere",
+    detail:
+      "12-gauge Inner Mongolian yarn, brushed lightly for warmth without bulk.",
+  },
+  {
+    title: "Horn & Corozo",
+    detail:
+      "Every button is turned from natural horn, corozo nut, or mother-of-pearl.",
+  },
+  {
+    title: "Numbered Batches",
+    detail:
+      "Produced in small atelier runs to preserve stitch tension and finish.",
+  },
+  {
+    title: "Floating Canvas",
+    detail:
+      "Unpadded horsehair chest construction for natural drape and movement.",
+  },
 ];
 
-const HOME_CHAPTERS = [
-  { id: "chapter-hero", num: "01", label: "Campaign" },
-  { id: "chapter-categories", num: "02", label: "Categories" },
-  { id: "chapter-arrivals", num: "03", label: "New Arrivals" },
-  { id: "chapter-bestsellers", num: "04", label: "Bestsellers" },
-  { id: "chapter-archive", num: "05", label: "Archive" },
-  { id: "chapter-philosophy", num: "06", label: "Philosophy" },
-] as const;
+function BackboardArcs() {
+  return (
+    <svg
+      aria-hidden="true"
+      data-lk-arc=""
+      viewBox="0 0 1440 900"
+      fill="none"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <circle cx="-120" cy="480" r="460" stroke="#faf6ef" strokeWidth="1" />
+      <circle cx="1540" cy="420" r="520" stroke="#faf6ef" strokeWidth="1" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   // Zero overlap between New Arrivals (4) and Bestsellers (4)
@@ -95,14 +116,13 @@ export default function HomePage() {
   ).slice(0, 4);
 
   return (
-    <div className="bg-[#f4f0ea]">
-      <MotionChoreographer chapters={HOME_CHAPTERS} />
+    <div className="bg-[var(--lk-white)]">
+      <MotionChoreographer />
 
-      {/* 01 Hero Section — viewport-locked still architectural backdrop (zero humans) */}
+      {/* Hero — centered charcoal front board over still translucent gallery backboard */}
       <section
-        id="chapter-hero"
         data-lk-hero-stage=""
-        className="lk-still-section on-dark bg-[var(--lk-charcoal)] text-[var(--lk-white)]"
+        className="lk-still-section on-dark bg-[var(--lk-charcoal)] text-[var(--lk-ivory)]"
       >
         <div className="lk-still-backdrop">
           <Image
@@ -112,89 +132,56 @@ export default function HomePage() {
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center saturate-[0.78]"
           />
           <div
             aria-hidden="true"
-            className="lk-veil-hero pointer-events-none absolute inset-0"
+            className="lk-veil-charcoal pointer-events-none absolute inset-0"
           />
+          <BackboardArcs />
         </div>
 
-        <div className="lk-still-content">
+        <div className="lk-still-content px-5 py-20 sm:px-10 lg:px-16">
           <div
-            data-lk-hero-content=""
-            className="relative mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col justify-center px-6 py-20 sm:px-16 lg:px-24"
+            data-lk-hero-board=""
+            className="lk-board-charcoal mx-auto w-full max-w-[960px] px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20"
           >
-            <div className="max-w-xl">
-              <p
-                data-lk-glass=""
-                className="lk-hero-rise lk-delay-1 inline-flex items-center gap-3 border border-[var(--lk-ivory)]/28 bg-[#181310]/38 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--lk-ivory)] backdrop-blur-md"
+            <p className="lk-hero-rise lk-delay-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--lk-ivory)]/80">
+              Autumn / Winter &nbsp; — &nbsp; Collection 04
+            </p>
+            <h1 className="mt-5 font-serif text-5xl leading-[0.96] tracking-tight text-[var(--lk-ivory)] sm:text-7xl lg:text-8xl">
+              <span className="lk-hero-mask">
+                <span className="lk-hero-line lk-delay-2">The Layering</span>
+              </span>
+              <span className="lk-hero-mask">
+                <em className="lk-hero-line lk-delay-3">Edit</em>
+              </span>
+            </h1>
+            <p className="lk-hero-rise lk-delay-4 mt-6 max-w-md text-pretty text-base leading-relaxed text-[var(--lk-ivory)]/88 sm:text-lg">
+              Soft tailoring, wool coats and fine cashmere, made in small
+              batches to wear together.
+            </p>
+            <div className="lk-hero-rise lk-delay-5 mt-9">
+              <Link
+                href="/shop"
+                className="lk-btn-sheen group inline-flex items-center gap-6 bg-[var(--lk-ivory)] px-7 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-charcoal)] transition-colors hover:bg-[var(--lk-white)]"
               >
-                <span
+                <span>Shop collection</span>
+                <ArrowRight
+                  size={17}
                   aria-hidden="true"
-                  className="lk-line-draw h-px w-6 bg-[var(--lk-ivory)]/70"
+                  className="transition-transform duration-300 motion-safe:group-hover:translate-x-1.5"
                 />
-                <span>01 &nbsp;·&nbsp; Autumn / Winter &nbsp; — &nbsp; Collection 04</span>
-              </p>
-
-              <h1 className="mt-6 font-serif text-6xl leading-[0.94] tracking-tight text-[var(--lk-ivory)] [text-shadow:0_6px_32px_rgba(12,10,8,0.48)] sm:text-8xl lg:text-[clamp(5.75rem,8vw,8.25rem)]">
-                <span className="lk-hero-mask">
-                  <span className="lk-hero-line lk-delay-2">The Layering</span>
-                </span>
-                <span className="lk-hero-mask">
-                  <em className="lk-hero-line lk-delay-3">Edit</em>
-                </span>
-              </h1>
-
-              <div
-                aria-hidden="true"
-                className="lk-line-draw lk-delay-3 mt-6 h-px w-24 bg-[var(--lk-ivory)]/55"
-              />
-
-              <p className="lk-hero-rise lk-delay-4 mt-6 max-w-sm text-pretty text-sm leading-relaxed text-[var(--lk-ivory)]/92 [text-shadow:0_2px_18px_rgba(12,10,8,0.52)] sm:text-base">
-                Soft tailoring, wool coats and fine cashmere, made in small
-                batches to wear together.
-              </p>
-
-              <div className="lk-hero-rise lk-delay-5 mt-9">
-                <Link
-                  href="/shop"
-                  className="lk-btn-sheen group inline-flex items-center gap-6 border border-[var(--lk-ivory)]/80 bg-[var(--lk-ivory)]/86 px-7 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-charcoal)] backdrop-blur-md transition-colors duration-300 hover:bg-[var(--lk-white)]"
-                >
-                  <span>Shop collection</span>
-                  <ArrowRight
-                    size={17}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-1.5"
-                  />
-                </Link>
-              </div>
-            </div>
-
-            <div
-              aria-hidden="true"
-              className="lk-hero-rise lk-delay-5 absolute bottom-8 right-6 hidden flex-col items-center gap-3 text-[var(--lk-ivory)]/80 sm:right-16 md:flex lg:right-24"
-            >
-              <span className="text-[10px] uppercase tracking-[0.28em]">
-                Scroll
-              </span>
-              <span className="relative h-14 w-px bg-[var(--lk-ivory)]/25">
-                <span className="lk-scroll-cue-line absolute inset-0 bg-[var(--lk-ivory)]" />
-              </span>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Translucent kinetic craft marquee */}
-      <AtelierMarquee />
+      <div aria-hidden="true" className="h-6 bg-[var(--lk-white)] sm:h-10" />
 
-      {/* 02 Shop by Category — still showroom backdrop, frosted cards scrolling over */}
-      <section
-        id="chapter-categories"
-        data-lk-stage=""
-        className="lk-still-section lk-curtain-edge bg-[#e9e3db]"
-      >
+      {/* Shop by Category — centered light front board over still showroom backboard */}
+      <section data-lk-stage="" className="lk-still-section bg-[#3b342f]">
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-categories.jpg"
@@ -209,21 +196,21 @@ export default function HomePage() {
             aria-hidden="true"
             className="lk-veil-stone pointer-events-none absolute inset-0"
           />
+          <BackboardArcs />
         </div>
 
-        <div className="lk-still-content py-20 sm:py-28 lg:py-32">
+        <div className="lk-still-content px-5 py-20 sm:px-10 lg:px-16">
           <div
-            data-lk-float="slow"
-            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-12"
+            data-lk-board=""
+            className="lk-board-light mx-auto w-full max-w-[1260px] p-6 sm:p-10 lg:p-12"
           >
             <div
               data-lk-reveal=""
-              data-lk-glass=""
-              className="lk-panel-light flex flex-wrap items-end justify-between gap-4 px-6 py-5 shadow-[0_14px_34px_-24px_rgba(20,16,14,0.32)] sm:px-8"
+              className="flex flex-wrap items-end justify-between gap-4 pb-4"
             >
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-maroon)]">
-                  02 &nbsp;·&nbsp; Four Pillars
+                  Four Pillars
                 </p>
                 <h2
                   data-lk-reveal="mask"
@@ -248,18 +235,17 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               data-lk-reveal="rule"
-              className="h-px w-full bg-[var(--lk-charcoal)]/25"
+              className="h-px w-full bg-[var(--lk-charcoal)]/15"
             />
 
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
               {DEPARTMENT_TILES.map((cat, idx) => (
                 <Link
                   key={cat.name}
                   href={cat.href}
                   data-lk-reveal=""
                   data-lk-delay={String(idx + 1)}
-                  data-lk-glass=""
-                  className="lk-panel-light group flex min-w-0 flex-col p-2.5 shadow-[0_18px_42px_-24px_rgba(20,16,14,0.38)] transition-[transform,box-shadow,background-color,border-color] duration-500 ease-out hover:border-[var(--lk-white)]/85 hover:bg-[var(--lk-ivory)]/84 hover:shadow-[0_24px_50px_-20px_rgba(20,16,14,0.48)] motion-safe:hover:-translate-y-2 sm:p-3"
+                  className="group flex min-w-0 flex-col bg-[var(--lk-white)] p-2 shadow-xs transition-[transform,box-shadow] duration-500 ease-out hover:shadow-md motion-safe:hover:-translate-y-1.5 sm:p-2.5"
                 >
                   <div
                     data-lk-reveal="curtain"
@@ -275,16 +261,16 @@ export default function HomePage() {
                       className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]"
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3.5">
+                  <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
                     <div>
                       <h3 className="font-serif text-xl text-[var(--lk-black)] transition-colors group-hover:text-[var(--lk-maroon)]">
                         {cat.name}
                       </h3>
-                      <p className="text-xs text-[var(--lk-grey-700)]">
+                      <p className="text-xs text-[var(--lk-grey-500)]">
                         {cat.subtitle}
                       </p>
                     </div>
-                    <span className="hidden shrink-0 border border-[var(--lk-charcoal)]/18 bg-[var(--lk-white)]/65 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--lk-charcoal)] sm:block">
+                    <span className="hidden shrink-0 bg-[var(--lk-grey-100)] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--lk-grey-700)] sm:block">
                       {cat.count}
                     </span>
                   </div>
@@ -295,108 +281,80 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03 New Arrivals — still textile backdrop, frosted cards scrolling over */}
-      <section
-        id="chapter-arrivals"
-        data-lk-stage=""
-        className="lk-still-section lk-curtain-edge on-dark bg-[#2a2521]"
-      >
-        <div className="lk-still-backdrop">
-          <Image
-            src="/images/v2/lk-editorial-arrivals.jpg"
-            alt=""
-            aria-hidden="true"
-            fill
-            loading="lazy"
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+      {/* New Arrivals — crisp white canvas */}
+      <section className="relative z-10 bg-[var(--lk-white)] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div
-            aria-hidden="true"
-            className="lk-veil-warm-grey pointer-events-none absolute inset-0"
-          />
-        </div>
-
-        <div className="lk-still-content py-20 sm:py-28 lg:py-32">
-          <div
-            data-lk-float="slow"
-            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8"
+            data-lk-reveal=""
+            className="flex items-end justify-between pb-3.5"
           >
-            <div
-              data-lk-reveal=""
-              className="flex items-end justify-between pb-4"
-            >
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-ivory)]/88 [text-shadow:0_1px_10px_rgba(12,10,8,0.45)]">
-                  03 &nbsp;·&nbsp; Just Landed
-                </p>
-                <h2
-                  data-lk-reveal="mask"
-                  data-lk-delay="1"
-                  className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] [text-shadow:0_2px_18px_rgba(12,10,8,0.45)] sm:text-5xl"
-                >
-                  <span className="lk-mask-inner">New Arrivals</span>
-                </h2>
-              </div>
-              <Link
-                href="/shop?sort=newest"
-                className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-ivory)] [text-shadow:0_1px_10px_rgba(12,10,8,0.45)] hover:underline"
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-maroon)]">
+                Just Landed
+              </p>
+              <h2
+                data-lk-reveal="mask"
+                data-lk-delay="1"
+                className="mt-1 font-serif text-3xl text-[var(--lk-black)] sm:text-4xl"
               >
-                Shop New
-              </Link>
+                <span className="lk-mask-inner">New Arrivals</span>
+              </h2>
             </div>
-            <div
-              aria-hidden="true"
-              data-lk-reveal="rule"
-              className="h-px w-full bg-[var(--lk-ivory)]/45"
-            />
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-              {newArrivals.map((product, idx) => (
-                <div
-                  key={product.id}
-                  data-lk-reveal=""
-                  data-lk-delay={String(idx + 1)}
-                >
-                  <ProductCard product={product} eager surface="translucent" />
-                </div>
-              ))}
-            </div>
+            <Link
+              href="/shop?sort=newest"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-maroon)] hover:underline"
+            >
+              Shop New
+            </Link>
+          </div>
+          <div
+            aria-hidden="true"
+            data-lk-reveal="rule"
+            className="h-px w-full bg-[var(--lk-grey-200)]"
+          />
+          <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            {newArrivals.map((product, idx) => (
+              <div
+                key={product.id}
+                data-lk-reveal=""
+                data-lk-delay={String(idx + 1)}
+              >
+                <ProductCard product={product} eager />
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Editorial Mid-Banner Split */}
-      <section className="lk-curtain-edge relative z-10 bg-[#191614] py-14 lg:py-20">
+      {/* Editorial Mid-Banner Split — crisp white ground */}
+      <section className="relative z-10 bg-[var(--lk-white)] pb-16">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-5 md:grid-cols-2">
             <Link
               href="/shop?category=Knitwear"
               data-lk-reveal="curtain"
               data-lk-delay="1"
-              className="on-dark group relative flex min-h-[300px] items-end overflow-hidden border border-[var(--lk-ivory)]/15 bg-[var(--lk-espresso)] p-7 sm:min-h-[350px] sm:p-9"
+              className="on-dark group relative flex min-h-[290px] items-end overflow-hidden bg-[var(--lk-maroon-dark)] p-7 sm:min-h-[330px] sm:p-9"
             >
               <Image
                 src="/images/v2/lk-knit-maroon-stack.jpg"
                 alt="Folded oxblood, ivory, and camel wool knitwear stack"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover opacity-90 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.05]"
+                className="object-cover opacity-85 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.05]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-t from-[#241214]/82 via-[#2e1618]/36 to-[#241214]/12"
+                className="absolute inset-0 bg-linear-to-t from-[var(--lk-maroon-dark)]/90 via-[var(--lk-maroon-dark)]/35 to-transparent"
               />
-              <div
-                data-lk-glass=""
-                className="lk-panel-dark relative z-10 w-full p-5 text-[var(--lk-ivory)] sm:p-6"
-              >
-                <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--lk-ivory)]/85">
+              <div className="relative z-10 text-[var(--lk-ivory)]">
+                <p className="text-[10px] uppercase tracking-[0.22em]">
                   Autumn Knitwear Edit
                 </p>
-                <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl">
+                <h2 className="mt-1 font-serif text-3xl sm:text-4xl">
                   Oxblood & Natural Cashmere
                 </h2>
-                <span className="mt-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] underline underline-offset-4">
+                <span className="mt-2 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] underline underline-offset-4">
                   <span>Explore Knitwear</span>
                   <ArrowRight
                     size={14}
@@ -411,30 +369,27 @@ export default function HomePage() {
               href="/shop?category=Accessories"
               data-lk-reveal="curtain"
               data-lk-delay="2"
-              className="on-dark group relative flex min-h-[300px] items-end overflow-hidden border border-[var(--lk-ivory)]/15 bg-[var(--lk-charcoal)] p-7 sm:min-h-[350px] sm:p-9"
+              className="on-dark group relative flex min-h-[290px] items-end overflow-hidden bg-[var(--lk-black)] p-7 sm:min-h-[330px] sm:p-9"
             >
               <Image
                 src="/images/v2/lk-cardholder.jpg"
                 alt="Black pebbled calfskin cardholder with contrast stitching"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover opacity-90 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.05]"
+                className="object-cover opacity-85 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.05]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-t from-[#161412]/82 via-[#1c1917]/34 to-[#161412]/12"
+                className="absolute inset-0 bg-linear-to-t from-[var(--lk-black)]/90 via-[var(--lk-black)]/35 to-transparent"
               />
-              <div
-                data-lk-glass=""
-                className="lk-panel-dark relative z-10 w-full p-5 text-[var(--lk-white)] sm:p-6"
-              >
-                <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--lk-ivory)]/85">
+              <div className="relative z-10 text-[var(--lk-white)]">
+                <p className="text-[10px] uppercase tracking-[0.22em]">
                   Small Leather Goods
                 </p>
-                <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl">
+                <h2 className="mt-1 font-serif text-3xl sm:text-4xl">
                   Architectural Everyday Objects
                 </h2>
-                <span className="mt-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] underline underline-offset-4">
+                <span className="mt-2 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] underline underline-offset-4">
                   <span>Explore Accessories</span>
                   <ArrowRight
                     size={14}
@@ -448,11 +403,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 Bestsellers — still dark-olive architectural salon backdrop (zero humans) */}
+      {/* Bestsellers — centered dark-olive front board over still salon backboard */}
       <section
-        id="chapter-bestsellers"
         data-lk-stage=""
-        className="lk-still-section lk-curtain-edge on-dark bg-[var(--lk-olive-deep)]"
+        className="lk-still-section on-dark bg-[var(--lk-olive-deep)]"
       >
         <div className="lk-still-backdrop">
           <Image
@@ -462,38 +416,39 @@ export default function HomePage() {
             fill
             loading="lazy"
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center saturate-[0.76]"
           />
           <div
             aria-hidden="true"
             className="lk-veil-olive pointer-events-none absolute inset-0"
           />
+          <BackboardArcs />
         </div>
 
-        <div className="lk-still-content py-20 sm:py-28 lg:py-32">
+        <div className="lk-still-content px-5 py-20 sm:px-10 lg:px-16">
           <div
-            data-lk-float="slow"
-            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8"
+            data-lk-board=""
+            className="lk-board-olive mx-auto w-full max-w-[1260px] p-6 sm:p-10 lg:p-12"
           >
             <div
               data-lk-reveal=""
               className="flex items-end justify-between pb-4"
             >
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-ivory)]/85 [text-shadow:0_1px_10px_rgba(12,10,8,0.45)]">
-                  04 &nbsp;·&nbsp; House Signatures
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-ivory)]/80">
+                  House Signatures
                 </p>
                 <h2
                   data-lk-reveal="mask"
                   data-lk-delay="1"
-                  className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] [text-shadow:0_2px_18px_rgba(12,10,8,0.45)] sm:text-5xl"
+                  className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] sm:text-5xl"
                 >
                   <span className="lk-mask-inner">Bestsellers</span>
                 </h2>
               </div>
               <Link
                 href="/shop?sort=featured"
-                className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-ivory)] [text-shadow:0_1px_10px_rgba(12,10,8,0.45)] hover:underline"
+                className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-ivory)] hover:underline"
               >
                 View All
               </Link>
@@ -501,9 +456,9 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               data-lk-reveal="rule"
-              className="h-px w-full bg-[var(--lk-ivory)]/40"
+              className="h-px w-full bg-[var(--lk-ivory)]/25"
             />
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
               {bestsellers.map((product, idx) => (
                 <div
                   key={product.id}
@@ -521,16 +476,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 05 Interactive Tabbed Archive Showcase */}
-      <div id="chapter-archive" className="lk-curtain-edge relative z-10">
-        <CatalogShowcase />
-      </div>
+      {/* Interactive Tabbed Archive Showcase — crisp white canvas */}
+      <CatalogShowcase />
 
-      {/* 06 Brand Story & Craftsmanship Specs (House Philosophy) — still atelier backdrop */}
+      {/* House Philosophy — centered oxblood front board over still atelier backboard */}
       <section
-        id="chapter-philosophy"
         data-lk-stage=""
-        className="lk-still-section lk-curtain-edge on-dark bg-[var(--lk-espresso)] text-[var(--lk-ivory)]"
+        className="lk-still-section on-dark bg-[var(--lk-maroon-dark)] text-[var(--lk-ivory)]"
       >
         <div className="lk-still-backdrop">
           <Image
@@ -540,87 +492,89 @@ export default function HomePage() {
             fill
             loading="lazy"
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center saturate-[0.68]"
           />
           <div
             aria-hidden="true"
-            className="lk-veil-espresso pointer-events-none absolute inset-0"
+            className="lk-veil-oxblood pointer-events-none absolute inset-0"
           />
+          <BackboardArcs />
         </div>
 
-        <div className="lk-still-content py-24 sm:py-32 lg:py-36">
+        <div className="lk-still-content px-5 py-24 sm:px-10 lg:px-16">
           <div
-            data-lk-float="slow"
-            className="mx-auto grid w-full max-w-[1400px] items-end gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8"
+            data-lk-board=""
+            className="lk-board-oxblood mx-auto w-full max-w-[1060px] px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20"
           >
-            <div
-              data-lk-reveal=""
-              data-lk-glass=""
-              className="lk-panel-dark p-7 shadow-[0_24px_60px_-28px_rgba(10,6,4,0.65)] sm:p-10 lg:col-span-6"
+            <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--lk-ivory)]/80">
+              <SparkleAccent className="h-3 w-3" />
+              <span>House Philosophy</span>
+            </p>
+            <h2
+              data-lk-reveal="mask"
+              data-lk-delay="1"
+              className="mt-5 font-serif text-3xl leading-[1.18] text-[var(--lk-ivory)] sm:text-5xl lg:text-[3.4rem]"
             >
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[var(--lk-ivory)]/88">
-                <SparkleAccent className="h-3 w-3" />
-                <span>06 &nbsp;·&nbsp; House Philosophy</span>
-              </div>
-              <h2
-                data-lk-reveal="mask"
-                data-lk-delay="1"
-                className="mt-3 font-serif text-3xl leading-tight text-[var(--lk-ivory)] sm:text-5xl"
-              >
-                <span className="lk-mask-inner">
-                  Nothing louder than the fabric itself.
-                </span>
-              </h2>
-              <SwooshDivider className="mt-4 h-3 w-24 text-[var(--lk-ivory)]/70" />
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--lk-ivory)]/92 sm:text-base">
-                LOWKEY rejects seasonal spectacle in favour of proportion,
-                tactile weight, and quiet permanence.
-              </p>
+              <span className="lk-mask-inner">
+                Nothing louder than the fabric itself.
+              </span>
+            </h2>
+            <p
+              data-lk-reveal=""
+              data-lk-delay="2"
+              className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--lk-ivory)]/90 sm:text-xl"
+            >
+              LOWKEY rejects seasonal spectacle in favour of proportion, tactile
+              weight, and quiet permanence.
+            </p>
 
-              <div className="mt-8">
-                <Link
-                  href="/about"
-                  className="lk-btn-sheen group inline-flex items-center gap-3 border border-[var(--lk-ivory)]/75 bg-[var(--lk-ivory)]/14 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[var(--lk-ivory)] backdrop-blur-md transition-colors duration-300 hover:bg-[var(--lk-ivory)] hover:text-[var(--lk-charcoal)]"
-                >
-                  <span>Read the House Story</span>
-                  <ArrowRight
-                    size={15}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-                  />
-                </Link>
-              </div>
-            </div>
+            <div
+              aria-hidden="true"
+              data-lk-reveal="rule"
+              className="my-8 h-px w-full bg-[var(--lk-ivory)]/20"
+            />
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {CRAFT_PILLARS.map((item, idx) => (
                 <div
                   key={item.title}
                   data-lk-reveal=""
                   data-lk-delay={String(idx + 1)}
-                  data-lk-glass=""
-                  className="lk-panel-dark p-5 shadow-[0_20px_48px_-24px_rgba(10,6,4,0.58)] transition-[transform,background-color,border-color] duration-500 ease-out hover:border-[var(--lk-ivory)]/42 hover:bg-[#181310]/62 motion-safe:hover:-translate-y-1.5 sm:p-6"
                 >
-                  <span className="block text-[10px] font-medium tracking-[0.22em] text-[var(--lk-ivory)]/70">
+                  <span className="text-[10px] font-medium tracking-[0.22em] text-[var(--lk-ivory)]/60">
                     0{idx + 1}
                   </span>
-                  <h3 className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--lk-ivory)]">
+                  <h3 className="mt-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--lk-ivory)]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--lk-ivory)]/88">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--lk-ivory)]/80">
                     {item.detail}
                   </p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-10" data-lk-reveal="" data-lk-delay="2">
+              <Link
+                href="/about"
+                className="lk-btn-sheen group inline-flex items-center gap-3 bg-[var(--lk-ivory)] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[var(--lk-maroon)] transition-colors hover:bg-[var(--lk-white)]"
+              >
+                <span>Read the House Story</span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* Service Guarantees Strip */}
-      <section className="lk-curtain-edge relative z-10 bg-[#f4f0ea] py-10 sm:py-12">
+      <section className="relative z-10 bg-[var(--lk-white)] py-8 sm:py-10">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          <div className="grid grid-cols-2 border border-[var(--lk-grey-200)] bg-[var(--lk-white)] lg:grid-cols-4 lg:divide-x lg:divide-[var(--lk-grey-200)]">
             {GUARANTEES.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -628,8 +582,7 @@ export default function HomePage() {
                   key={item.title}
                   data-lk-reveal=""
                   data-lk-delay={String(idx + 1)}
-                  data-lk-glass=""
-                  className="lk-panel-light flex items-start gap-3.5 p-4 shadow-[0_12px_30px_-24px_rgba(20,16,14,0.3)] lg:p-6"
+                  className="flex items-start gap-3.5 border-b border-r border-[var(--lk-grey-200)] p-4 last:border-r-0 lg:border-b-0 lg:border-r-0 lg:p-6"
                 >
                   <Icon
                     className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lk-maroon)]"
@@ -639,7 +592,7 @@ export default function HomePage() {
                     <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--lk-black)]">
                       {item.title}
                     </h2>
-                    <p className="mt-0.5 text-xs text-[var(--lk-grey-700)]">
+                    <p className="mt-0.5 text-xs text-[var(--lk-grey-500)]">
                       {item.desc}
                     </p>
                   </div>
@@ -651,10 +604,10 @@ export default function HomePage() {
       </section>
 
       {/* Compact Horizontal Newsletter Strip */}
-      <section className="relative z-10 border-t border-[var(--lk-grey-200)] bg-[#f4f0ea]">
+      <section className="relative z-10 border-t border-[var(--lk-grey-200)] bg-[var(--lk-white)]">
         <div
           data-lk-reveal=""
-          className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-16"
+          className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-14"
         >
           <div className="max-w-lg">
             <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--lk-maroon)]">
@@ -664,7 +617,7 @@ export default function HomePage() {
             <h2 className="mt-1.5 font-serif text-2xl text-[var(--lk-black)] sm:text-3xl">
               Early access to small-batch releases.
             </h2>
-            <p className="mt-1 text-xs text-[var(--lk-grey-700)]">
+            <p className="mt-1 text-xs text-[var(--lk-grey-500)]">
               Seasonal lookbooks and salon invitations in Mumbai, New Delhi, and
               Bengaluru.
             </p>

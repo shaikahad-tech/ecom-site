@@ -18,7 +18,7 @@ export function CatalogShowcase() {
       : PRODUCTS.filter((p) => p.category === activeTab);
 
   return (
-    <section className="bg-[#f4f0ea] py-16 lg:py-24">
+    <section className="bg-[var(--lk-white)] py-16 lg:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div
           data-lk-reveal=""
@@ -28,8 +28,12 @@ export function CatalogShowcase() {
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-maroon)]">
               Browse the Archive
             </p>
-            <h2 className="mt-1 font-serif text-3xl text-[var(--lk-black)] sm:text-4xl">
-              Curated Catalog
+            <h2
+              data-lk-reveal="mask"
+              data-lk-delay="1"
+              className="mt-1 font-serif text-3xl text-[var(--lk-black)] sm:text-4xl"
+            >
+              <span className="lk-mask-inner">Curated Catalog</span>
             </h2>
           </div>
 

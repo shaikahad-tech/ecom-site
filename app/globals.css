@@ -90,69 +90,54 @@ body {
 }
 
 /* Translucent tinted backboard veils over still photography */
-.lk-veil-charcoal {
-  background: linear-gradient(
-    180deg var(--in-oklab),
-    rgba(26, 23, 21, 0.50),
-    rgba(34, 30, 27, 0.42) 50%,
-    rgba(26, 23, 21, 0.52)
-  );
+.lk-veil-hero {
+  background:
+    linear-gradient(
+      to right var(--in-oklab),
+      rgba(20, 16, 14, 0.54) 0%,
+      rgba(20, 16, 14, 0.24) 48%,
+      rgba(20, 16, 14, 0.04) 100%
+    ),
+    linear-gradient(
+      to top var(--in-oklab),
+      rgba(20, 16, 14, 0.34) 0%,
+      transparent 45%
+    );
 }
 
 .lk-veil-stone {
   background: linear-gradient(
     180deg var(--in-oklab),
-    rgba(52, 46, 41, 0.46),
-    rgba(62, 55, 49, 0.36) 50%,
-    rgba(48, 42, 38, 0.48)
+    rgba(245, 241, 235, 0.56),
+    rgba(238, 232, 224, 0.42) 50%,
+    rgba(245, 241, 235, 0.58)
   );
 }
 
 .lk-veil-olive {
   background: linear-gradient(
     180deg var(--in-oklab),
-    rgba(30, 36, 28, 0.54),
-    rgba(38, 45, 34, 0.44) 50%,
-    rgba(28, 33, 26, 0.56)
+    rgba(30, 36, 28, 0.50),
+    rgba(36, 42, 32, 0.36) 50%,
+    rgba(28, 33, 25, 0.52)
   );
 }
 
 .lk-veil-oxblood {
   background: linear-gradient(
     180deg var(--in-oklab),
-    rgba(68, 12, 24, 0.54),
-    rgba(54, 14, 22, 0.44) 50%,
-    rgba(46, 10, 18, 0.56)
+    rgba(64, 14, 24, 0.48),
+    rgba(52, 16, 22, 0.38) 50%,
+    rgba(48, 12, 20, 0.50)
   );
 }
 
-/* Floating front boards over translucent backboards */
-.lk-board-charcoal {
-  background-color: rgba(24, 20, 18, 0.86);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(250, 246, 239, 0.14);
-  box-shadow: 0 32px 80px -28px rgba(10, 8, 6, 0.65);
-}
-
-.lk-board-olive {
-  background-color: rgba(23, 28, 21, 0.87);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(250, 246, 239, 0.14);
-  box-shadow: 0 32px 80px -28px rgba(8, 10, 7, 0.68);
-}
-
-.lk-board-oxblood {
-  background-color: rgba(58, 7, 19, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(250, 246, 239, 0.16);
-  box-shadow: 0 32px 80px -28px rgba(24, 3, 8, 0.68);
-}
-
-.lk-board-light {
-  background-color: rgba(250, 246, 239, 0.86);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(28, 25, 23, 0.10);
-  box-shadow: 0 28px 70px -28px rgba(18, 15, 13, 0.42);
+/* Genuinely translucent LOWKEY oxblood-maroon glass statement panel */
+.lk-statement-panel {
+  background-color: rgba(73, 5, 20, 0.56);
+  backdrop-filter: blur(12px) saturate(110%);
+  border: 1px solid rgba(250, 246, 239, 0.22);
+  box-shadow: 0 28px 72px -28px rgba(24, 3, 8, 0.52);
 }
 
 /* Subtle sheen on primary editorial CTA */
@@ -183,10 +168,7 @@ body {
 }
 
 @media (forced-colors: active) {
-  .lk-board-charcoal,
-  .lk-board-olive,
-  .lk-board-oxblood,
-  .lk-board-light {
+  .lk-statement-panel {
     background-color: Canvas;
     border-color: CanvasText;
     color: CanvasText;
@@ -242,8 +224,8 @@ body {
   [data-lk-board] {
     transform:
       translate3d(0, var(--lk-shift, 0px), 0)
-      scale(calc(0.94 + var(--lk-depth, 1) * 0.06));
-    opacity: calc(0.74 + var(--lk-depth, 1) * 0.26);
+      scale(calc(0.95 + var(--lk-depth, 1) * 0.05));
+    opacity: calc(0.78 + var(--lk-depth, 1) * 0.22);
     will-change: transform, opacity;
   }
 

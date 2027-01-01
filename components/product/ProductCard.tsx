@@ -62,7 +62,7 @@ export function ProductCard({
     surface === "translucent"
       ? "border-[var(--lk-white)]/60 bg-[var(--lk-ivory)]/92 shadow-[0_18px_40px_-22px_rgba(14,12,10,0.4)] hover:bg-[var(--lk-white)]"
       : surface === "translucent-on-dark"
-        ? "border-[var(--lk-ivory)]/20 bg-[var(--lk-ivory)]/94 shadow-[0_20px_44px_-20px_rgba(8,8,6,0.55)] hover:bg-[var(--lk-white)]"
+        ? "border-[var(--lk-ivory)]/35 bg-[var(--lk-ivory)]/84 backdrop-blur-md shadow-[0_20px_48px_-20px_rgba(8,8,6,0.52)] hover:bg-[var(--lk-white)]/96"
         : "border-[var(--lk-grey-200)] bg-[var(--lk-white)] hover:shadow-md";
 
   return (

@@ -119,7 +119,7 @@ export default function HomePage() {
     <div className="bg-[var(--lk-white)]">
       <MotionChoreographer />
 
-      {/* Hero — centered charcoal front board over still translucent gallery backboard */}
+      {/* Hero — open editorial typography directly over still sunlit gallery */}
       <section
         data-lk-hero-stage=""
         className="lk-still-section on-dark bg-[var(--lk-charcoal)] text-[var(--lk-ivory)]"
@@ -132,47 +132,48 @@ export default function HomePage() {
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-center saturate-[0.78]"
+            className="object-cover object-center"
           />
           <div
             aria-hidden="true"
-            className="lk-veil-charcoal pointer-events-none absolute inset-0"
+            className="lk-veil-hero pointer-events-none absolute inset-0"
           />
-          <BackboardArcs />
         </div>
 
-        <div className="lk-still-content px-5 py-20 sm:px-10 lg:px-16">
+        <div className="lk-still-content py-20">
           <div
             data-lk-hero-board=""
-            className="lk-board-charcoal mx-auto w-full max-w-[960px] px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20"
+            className="mx-auto w-full max-w-[1440px] px-6 sm:px-16 lg:px-24"
           >
-            <p className="lk-hero-rise lk-delay-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--lk-ivory)]/80">
-              Autumn / Winter &nbsp; — &nbsp; Collection 04
-            </p>
-            <h1 className="mt-5 font-serif text-5xl leading-[0.96] tracking-tight text-[var(--lk-ivory)] sm:text-7xl lg:text-8xl">
-              <span className="lk-hero-mask">
-                <span className="lk-hero-line lk-delay-2">The Layering</span>
-              </span>
-              <span className="lk-hero-mask">
-                <em className="lk-hero-line lk-delay-3">Edit</em>
-              </span>
-            </h1>
-            <p className="lk-hero-rise lk-delay-4 mt-6 max-w-md text-pretty text-base leading-relaxed text-[var(--lk-ivory)]/88 sm:text-lg">
-              Soft tailoring, wool coats and fine cashmere, made in small
-              batches to wear together.
-            </p>
-            <div className="lk-hero-rise lk-delay-5 mt-9">
-              <Link
-                href="/shop"
-                className="lk-btn-sheen group inline-flex items-center gap-6 bg-[var(--lk-ivory)] px-7 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-charcoal)] transition-colors hover:bg-[var(--lk-white)]"
-              >
-                <span>Shop collection</span>
-                <ArrowRight
-                  size={17}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 motion-safe:group-hover:translate-x-1.5"
-                />
-              </Link>
+            <div className="max-w-xl">
+              <p className="lk-hero-rise lk-delay-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--lk-ivory)]/92 [text-shadow:0_2px_14px_rgba(14,12,10,0.45)]">
+                Autumn / Winter &nbsp; — &nbsp; Collection 04
+              </p>
+              <h1 className="mt-5 font-serif text-6xl leading-[0.94] tracking-tight text-[var(--lk-ivory)] [text-shadow:0_6px_30px_rgba(14,12,10,0.45)] sm:text-8xl lg:text-[clamp(5.75rem,8vw,8.25rem)]">
+                <span className="lk-hero-mask">
+                  <span className="lk-hero-line lk-delay-2">The Layering</span>
+                </span>
+                <span className="lk-hero-mask">
+                  <em className="lk-hero-line lk-delay-3">Edit</em>
+                </span>
+              </h1>
+              <p className="lk-hero-rise lk-delay-4 mt-6 max-w-sm text-pretty text-base leading-relaxed text-[var(--lk-ivory)]/92 [text-shadow:0_2px_16px_rgba(14,12,10,0.48)] sm:text-lg">
+                Soft tailoring, wool coats and fine cashmere, made in small
+                batches to wear together.
+              </p>
+              <div className="lk-hero-rise lk-delay-5 mt-9">
+                <Link
+                  href="/shop"
+                  className="lk-btn-sheen group inline-flex items-center gap-6 bg-[var(--lk-ivory)]/94 px-7 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-charcoal)] backdrop-blur-sm transition-colors hover:bg-[var(--lk-white)]"
+                >
+                  <span>Shop collection</span>
+                  <ArrowRight
+                    size={17}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-1.5"
+                  />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -180,8 +181,8 @@ export default function HomePage() {
 
       <div aria-hidden="true" className="h-6 bg-[var(--lk-white)] sm:h-10" />
 
-      {/* Shop by Category — centered light front board over still showroom backboard */}
-      <section data-lk-stage="" className="lk-still-section bg-[#3b342f]">
+      {/* Shop by Category — frosted cards directly over open still showroom */}
+      <section data-lk-stage="" className="lk-still-section bg-[#e9e3db]">
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-categories.jpg"
@@ -196,13 +197,12 @@ export default function HomePage() {
             aria-hidden="true"
             className="lk-veil-stone pointer-events-none absolute inset-0"
           />
-          <BackboardArcs />
         </div>
 
-        <div className="lk-still-content px-5 py-20 sm:px-10 lg:px-16">
+        <div className="lk-still-content py-20 sm:py-24">
           <div
             data-lk-board=""
-            className="lk-board-light mx-auto w-full max-w-[1260px] p-6 sm:p-10 lg:p-12"
+            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-12"
           >
             <div
               data-lk-reveal=""
@@ -235,7 +235,7 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               data-lk-reveal="rule"
-              className="h-px w-full bg-[var(--lk-charcoal)]/15"
+              className="h-px w-full bg-[var(--lk-charcoal)]/20"
             />
 
             <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
@@ -245,7 +245,7 @@ export default function HomePage() {
                   href={cat.href}
                   data-lk-reveal=""
                   data-lk-delay={String(idx + 1)}
-                  className="group flex min-w-0 flex-col bg-[var(--lk-white)] p-2 shadow-xs transition-[transform,box-shadow] duration-500 ease-out hover:shadow-md motion-safe:hover:-translate-y-1.5 sm:p-2.5"
+                  className="group flex min-w-0 flex-col border border-[var(--lk-white)]/70 bg-[var(--lk-white)]/82 p-2 shadow-[0_14px_34px_-22px_rgba(20,16,14,0.3)] backdrop-blur-md transition-[transform,box-shadow,background-color] duration-500 ease-out hover:bg-[var(--lk-white)]/94 hover:shadow-[0_20px_42px_-20px_rgba(20,16,14,0.4)] motion-safe:hover:-translate-y-1.5 sm:p-2.5"
                 >
                   <div
                     data-lk-reveal="curtain"
@@ -266,11 +266,11 @@ export default function HomePage() {
                       <h3 className="font-serif text-xl text-[var(--lk-black)] transition-colors group-hover:text-[var(--lk-maroon)]">
                         {cat.name}
                       </h3>
-                      <p className="text-xs text-[var(--lk-grey-500)]">
+                      <p className="text-xs text-[var(--lk-grey-700)]">
                         {cat.subtitle}
                       </p>
                     </div>
-                    <span className="hidden shrink-0 bg-[var(--lk-grey-100)] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--lk-grey-700)] sm:block">
+                    <span className="hidden shrink-0 bg-[var(--lk-grey-100)]/90 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--lk-grey-700)] sm:block">
                       {cat.count}
                     </span>
                   </div>
@@ -403,7 +403,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bestsellers — centered dark-olive front board over still salon backboard */}
+      {/* Bestsellers — translucent ivory cards directly over open still dark-olive salon */}
       <section
         data-lk-stage=""
         className="lk-still-section on-dark bg-[var(--lk-olive-deep)]"
@@ -416,39 +416,38 @@ export default function HomePage() {
             fill
             loading="lazy"
             sizes="100vw"
-            className="object-cover object-center saturate-[0.76]"
+            className="object-cover object-center"
           />
           <div
             aria-hidden="true"
             className="lk-veil-olive pointer-events-none absolute inset-0"
           />
-          <BackboardArcs />
         </div>
 
-        <div className="lk-still-content px-5 py-20 sm:px-10 lg:px-16">
+        <div className="lk-still-content py-20 sm:py-24">
           <div
             data-lk-board=""
-            className="lk-board-olive mx-auto w-full max-w-[1260px] p-6 sm:p-10 lg:p-12"
+            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8"
           >
             <div
               data-lk-reveal=""
               className="flex items-end justify-between pb-4"
             >
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-ivory)]/80">
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-ivory)]/88 [text-shadow:0_1px_12px_rgba(10,12,8,0.45)]">
                   House Signatures
                 </p>
                 <h2
                   data-lk-reveal="mask"
                   data-lk-delay="1"
-                  className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] sm:text-5xl"
+                  className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] [text-shadow:0_2px_18px_rgba(10,12,8,0.45)] sm:text-5xl"
                 >
                   <span className="lk-mask-inner">Bestsellers</span>
                 </h2>
               </div>
               <Link
                 href="/shop?sort=featured"
-                className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-ivory)] hover:underline"
+                className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--lk-ivory)] [text-shadow:0_1px_12px_rgba(10,12,8,0.45)] hover:underline"
               >
                 View All
               </Link>
@@ -456,7 +455,7 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               data-lk-reveal="rule"
-              className="h-px w-full bg-[var(--lk-ivory)]/25"
+              className="h-px w-full bg-[var(--lk-ivory)]/35"
             />
             <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
               {bestsellers.map((product, idx) => (
@@ -479,7 +478,7 @@ export default function HomePage() {
       {/* Interactive Tabbed Archive Showcase — crisp white canvas */}
       <CatalogShowcase />
 
-      {/* House Philosophy — centered oxblood front board over still atelier backboard */}
+      {/* House Philosophy — translucent oxblood glass statement panel over still atelier */}
       <section
         data-lk-stage=""
         className="lk-still-section on-dark bg-[var(--lk-maroon-dark)] text-[var(--lk-ivory)]"
@@ -492,7 +491,7 @@ export default function HomePage() {
             fill
             loading="lazy"
             sizes="100vw"
-            className="object-cover object-center saturate-[0.68]"
+            className="object-cover object-center"
           />
           <div
             aria-hidden="true"
@@ -504,7 +503,7 @@ export default function HomePage() {
         <div className="lk-still-content px-5 py-24 sm:px-10 lg:px-16">
           <div
             data-lk-board=""
-            className="lk-board-oxblood mx-auto w-full max-w-[1060px] px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20"
+            className="lk-statement-panel mx-auto w-full max-w-[1060px] px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20"
           >
             <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--lk-ivory)]/80">
               <SparkleAccent className="h-3 w-3" />

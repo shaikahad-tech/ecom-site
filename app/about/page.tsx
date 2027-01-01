@@ -29,7 +29,7 @@ export default function AboutPage() {
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="pointer-events-none object-cover object-center saturate-[0.68]"
+            className="pointer-events-none object-cover object-center"
           />
           <div
             aria-hidden="true"
@@ -50,7 +50,7 @@ export default function AboutPage() {
         <div className="lk-still-content px-5 py-24 sm:px-10 lg:px-16">
           <div
             data-lk-hero-board=""
-            className="lk-board-oxblood mx-auto w-full max-w-[960px] px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20"
+            className="lk-statement-panel mx-auto w-full max-w-[960px] px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20"
           >
             <div className="lk-hero-rise lk-delay-1 flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[var(--lk-ivory)]/80">
               <SparkleAccent className="h-3 w-3" />

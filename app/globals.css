@@ -11,6 +11,18 @@
   --lk-grey-400: #8a837d;
   --lk-grey-500: #6b6560;
   --lk-grey-700: #3d3834;
+  --lk-charcoal: #1c1917;
+  --lk-stone: #e9e3db;
+  --lk-olive-deep: #24261f;
+  --lk-espresso: #241915;
+  --lk-warm-grey: #3b3733;
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 @theme inline {
@@ -44,8 +56,168 @@ body {
   outline-offset: 2px;
 }
 
-.on-maroon :where(a:any-link, button, input):focus-visible {
+.on-maroon :where(a:any-link, button, input):focus-visible,
+.on-dark :where(a:any-link, button, input):focus-visible {
   outline-color: var(--lk-ivory);
+}
+
+/* Editorial translucent surfaces & photographic veils */
+.lk-panel-light {
+  background-color: color-mix(in oklab, var(--lk-white) 84%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in oklab, var(--lk-charcoal) 12%, transparent);
+}
+
+.lk-panel-dark {
+  background-color: color-mix(in oklab, #1c1512 52%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in oklab, var(--lk-ivory) 22%, transparent);
+}
+
+.lk-veil-hero {
+  background:
+    linear-gradient(
+      to right var(--in-oklab),
+      rgba(22, 18, 16, 0.74) 0%,
+      rgba(28, 24, 21, 0.46) 48%,
+      rgba(28, 24, 21, 0.16) 100%
+    ),
+    linear-gradient(
+      to top var(--in-oklab),
+      rgba(22, 18, 16, 0.52) 0%,
+      transparent 45%,
+      rgba(22, 18, 16, 0.22) 100%
+    );
+}
+
+.lk-veil-stone {
+  background: linear-gradient(
+    to bottom var(--in-oklab),
+    rgba(244, 240, 234, 0.84) 0%,
+    rgba(232, 226, 218, 0.64) 35%,
+    rgba(232, 226, 218, 0.64) 65%,
+    rgba(246, 243, 238, 0.86) 100%
+  );
+}
+
+.lk-veil-warm-grey {
+  background: linear-gradient(
+    to bottom var(--in-oklab),
+    rgba(246, 243, 238, 0.86) 0%,
+    rgba(229, 223, 216, 0.66) 40%,
+    rgba(229, 223, 216, 0.66) 65%,
+    rgba(246, 243, 238, 0.86) 100%
+  );
+}
+
+.lk-veil-olive {
+  background: linear-gradient(
+    to bottom var(--in-oklab),
+    rgba(31, 33, 26, 0.78) 0%,
+    rgba(38, 41, 33, 0.58) 45%,
+    rgba(30, 31, 25, 0.78) 100%
+  );
+}
+
+.lk-veil-espresso {
+  background: linear-gradient(
+    120deg var(--in-oklab),
+    rgba(34, 22, 18, 0.76) 0%,
+    rgba(49, 20, 22, 0.56) 52%,
+    rgba(24, 18, 16, 0.76) 100%
+  );
+}
+
+@media (forced-colors: active) {
+  .lk-panel-light,
+  .lk-panel-dark {
+    background-color: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
+/* Restrained editorial motion (compositor-only, reduced-motion safe) */
+@media (prefers-reduced-motion: no-preference) {
+  .lk-hero-rise {
+    animation: lk-hero-rise 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lk-delay-1 {
+    animation-delay: 90ms;
+  }
+
+  .lk-delay-2 {
+    animation-delay: 190ms;
+  }
+
+  .lk-delay-3 {
+    animation-delay: 300ms;
+  }
+
+  .lk-delay-4 {
+    animation-delay: 420ms;
+  }
+
+  .lk-hero-drift {
+    animation: lk-hero-drift 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .lk-reveal {
+      animation: lk-scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+
+    .lk-parallax-bg {
+      animation: lk-bg-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes lk-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lk-hero-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.055) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@keyframes lk-scroll-rise {
+  from {
+    opacity: 0.15;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lk-bg-drift {
+  from {
+    transform: scale(1.08) translateY(-3%);
+  }
+  to {
+    transform: scale(1.08) translateY(3%);
+  }
 }
 
 /* Native <dialog> modal scroll containment */

@@ -49,7 +49,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[var(--lk-white)] text-[var(--lk-maroon)]">
+    <header className="sticky top-0 z-40 border-b border-[var(--lk-grey-200)]/70 bg-[var(--lk-white)]/92 text-[var(--lk-maroon)] backdrop-blur-md">
       <a
         href="#main-content"
         className="visually-hidden fixed left-4 top-4 z-50 bg-[var(--lk-ivory)] px-4 py-2 text-xs font-medium uppercase tracking-widest text-[var(--lk-maroon)]"

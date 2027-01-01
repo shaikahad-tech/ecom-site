@@ -16,7 +16,10 @@ export default function AboutPage() {
     <div>
       <MotionChoreographer />
 
-      <section className="lk-still-section on-dark bg-[var(--lk-espresso)] text-[var(--lk-ivory)]">
+      <section
+        data-lk-hero-stage=""
+        className="lk-still-section on-dark bg-[var(--lk-espresso)] text-[var(--lk-ivory)]"
+      >
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-philosophy.jpg"
@@ -34,8 +37,14 @@ export default function AboutPage() {
           />
         </div>
         <div className="lk-still-content py-24 lg:py-36">
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-            <div className="lk-hero-rise lk-delay-1 inline-flex items-center justify-center gap-2 border border-[var(--lk-ivory)]/28 bg-[#181310]/38 px-4 py-1.5 text-xs uppercase tracking-[0.26em] text-[var(--lk-ivory)]/90 backdrop-blur-md">
+          <div
+            data-lk-hero-content=""
+            className="mx-auto max-w-4xl px-4 text-center sm:px-6"
+          >
+            <div
+              data-lk-glass=""
+              className="lk-hero-rise lk-delay-1 inline-flex items-center justify-center gap-2 border border-[var(--lk-ivory)]/28 bg-[#181310]/38 px-4 py-1.5 text-xs uppercase tracking-[0.26em] text-[var(--lk-ivory)]/90 backdrop-blur-md"
+            >
               <SparkleAccent className="h-3 w-3" />
               <span>The House</span>
             </div>
@@ -58,7 +67,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="lk-still-section bg-[#e9e3db]">
+      <section
+        data-lk-stage=""
+        className="lk-still-section lk-curtain-edge bg-[#e9e3db]"
+      >
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-categories.jpg"
@@ -75,13 +87,21 @@ export default function AboutPage() {
           />
         </div>
         <div className="lk-still-content py-20 lg:py-28">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div
+            data-lk-float="slow"
+            className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8"
+          >
             <div
               data-lk-reveal=""
               data-lk-delay="1"
+              data-lk-glass=""
               className="lk-panel-light relative p-2.5 shadow-[0_18px_40px_-24px_rgba(28,25,23,0.38)] lg:col-span-5"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--lk-grey-100)]">
+              <div
+                data-lk-reveal="curtain"
+                data-lk-delay="1"
+                className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--lk-grey-100)]"
+              >
                 <Image
                   src="/images/v2/lk-atelier-bench.jpg"
                   alt="Tailoring workbench with merino wool, horn buttons, and brass shears"
@@ -94,6 +114,7 @@ export default function AboutPage() {
             <div
               data-lk-reveal=""
               data-lk-delay="2"
+              data-lk-glass=""
               className="lk-panel-light space-y-6 p-7 shadow-[0_18px_40px_-24px_rgba(28,25,23,0.35)] sm:p-10 lg:col-span-7"
             >
               <p className="text-xs uppercase tracking-[0.24em] text-[var(--lk-maroon)]">

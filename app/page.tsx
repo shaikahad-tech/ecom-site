@@ -77,6 +77,15 @@ const CRAFT_PILLARS = [
   { title: "Floating Canvas", detail: "Unpadded horsehair chest construction for natural drape and movement." },
 ];
 
+const HOME_CHAPTERS = [
+  { id: "chapter-hero", num: "01", label: "Campaign" },
+  { id: "chapter-categories", num: "02", label: "Categories" },
+  { id: "chapter-arrivals", num: "03", label: "New Arrivals" },
+  { id: "chapter-bestsellers", num: "04", label: "Bestsellers" },
+  { id: "chapter-archive", num: "05", label: "Archive" },
+  { id: "chapter-philosophy", num: "06", label: "Philosophy" },
+] as const;
+
 export default function HomePage() {
   // Zero overlap between New Arrivals (4) and Bestsellers (4)
   const newArrivals = PRODUCTS.filter((p) => p.isNewArrival).slice(0, 4);
@@ -87,19 +96,23 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#f4f0ea]">
-      <MotionChoreographer />
+      <MotionChoreographer chapters={HOME_CHAPTERS} />
 
-      {/* Hero Section — viewport-locked still editorial backdrop */}
-      <section className="lk-still-section on-dark bg-[var(--lk-charcoal)] text-[var(--lk-white)]">
+      {/* 01 Hero Section — viewport-locked still architectural backdrop (zero humans) */}
+      <section
+        id="chapter-hero"
+        data-lk-hero-stage=""
+        className="lk-still-section on-dark bg-[var(--lk-charcoal)] text-[var(--lk-white)]"
+      >
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-hero.jpg"
-            alt="Tailored camel double-faced wool overcoat and dark charcoal trousers in a sunlit architectural gallery"
+            alt="Sculptural bronze valet stand and travertine plinth displaying a camel wool overcoat, charcoal blazer, and ivory cashmere knit in a sunlit limestone gallery"
             fill
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-[62%_28%]"
+            className="object-cover object-center"
           />
           <div
             aria-hidden="true"
@@ -108,14 +121,20 @@ export default function HomePage() {
         </div>
 
         <div className="lk-still-content">
-          <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col justify-center px-6 py-20 sm:px-16 lg:px-24">
+          <div
+            data-lk-hero-content=""
+            className="relative mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col justify-center px-6 py-20 sm:px-16 lg:px-24"
+          >
             <div className="max-w-xl">
-              <p className="lk-hero-rise lk-delay-1 inline-flex items-center gap-3 border border-[var(--lk-ivory)]/28 bg-[#181310]/38 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--lk-ivory)] backdrop-blur-md">
+              <p
+                data-lk-glass=""
+                className="lk-hero-rise lk-delay-1 inline-flex items-center gap-3 border border-[var(--lk-ivory)]/28 bg-[#181310]/38 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--lk-ivory)] backdrop-blur-md"
+              >
                 <span
                   aria-hidden="true"
                   className="lk-line-draw h-px w-6 bg-[var(--lk-ivory)]/70"
                 />
-                <span>Autumn / Winter &nbsp; — &nbsp; Collection 04</span>
+                <span>01 &nbsp;·&nbsp; Autumn / Winter &nbsp; — &nbsp; Collection 04</span>
               </p>
 
               <h1 className="mt-6 font-serif text-6xl leading-[0.94] tracking-tight text-[var(--lk-ivory)] [text-shadow:0_6px_32px_rgba(12,10,8,0.48)] sm:text-8xl lg:text-[clamp(5.75rem,8vw,8.25rem)]">
@@ -170,8 +189,12 @@ export default function HomePage() {
       {/* Translucent kinetic craft marquee */}
       <AtelierMarquee />
 
-      {/* Shop by Category — still showroom backdrop, frosted cards scrolling over */}
-      <section className="lk-still-section bg-[#e9e3db]">
+      {/* 02 Shop by Category — still showroom backdrop, frosted cards scrolling over */}
+      <section
+        id="chapter-categories"
+        data-lk-stage=""
+        className="lk-still-section lk-curtain-edge bg-[#e9e3db]"
+      >
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-categories.jpg"
@@ -189,17 +212,25 @@ export default function HomePage() {
         </div>
 
         <div className="lk-still-content py-20 sm:py-28 lg:py-32">
-          <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-12">
+          <div
+            data-lk-float="slow"
+            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-12"
+          >
             <div
               data-lk-reveal=""
+              data-lk-glass=""
               className="lk-panel-light flex flex-wrap items-end justify-between gap-4 px-6 py-5 shadow-[0_14px_34px_-24px_rgba(20,16,14,0.32)] sm:px-8"
             >
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-maroon)]">
-                  Four Pillars
+                  02 &nbsp;·&nbsp; Four Pillars
                 </p>
-                <h2 className="mt-1 font-serif text-3xl text-[var(--lk-charcoal)] sm:text-5xl">
-                  Shop by Category
+                <h2
+                  data-lk-reveal="mask"
+                  data-lk-delay="1"
+                  className="mt-1 font-serif text-3xl text-[var(--lk-charcoal)] sm:text-5xl"
+                >
+                  <span className="lk-mask-inner">Shop by Category</span>
                 </h2>
               </div>
               <Link
@@ -227,9 +258,14 @@ export default function HomePage() {
                   href={cat.href}
                   data-lk-reveal=""
                   data-lk-delay={String(idx + 1)}
+                  data-lk-glass=""
                   className="lk-panel-light group flex min-w-0 flex-col p-2.5 shadow-[0_18px_42px_-24px_rgba(20,16,14,0.38)] transition-[transform,box-shadow,background-color,border-color] duration-500 ease-out hover:border-[var(--lk-white)]/85 hover:bg-[var(--lk-ivory)]/84 hover:shadow-[0_24px_50px_-20px_rgba(20,16,14,0.48)] motion-safe:hover:-translate-y-2 sm:p-3"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--lk-grey-100)]">
+                  <div
+                    data-lk-reveal="curtain"
+                    data-lk-delay={String(idx + 1)}
+                    className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--lk-grey-100)]"
+                  >
                     <Image
                       src={cat.image}
                       alt={cat.name}
@@ -259,8 +295,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* New Arrivals — still textile backdrop, frosted cards scrolling over */}
-      <section className="lk-still-section on-dark bg-[#2a2521]">
+      {/* 03 New Arrivals — still textile backdrop, frosted cards scrolling over */}
+      <section
+        id="chapter-arrivals"
+        data-lk-stage=""
+        className="lk-still-section lk-curtain-edge on-dark bg-[#2a2521]"
+      >
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-arrivals.jpg"
@@ -278,17 +318,24 @@ export default function HomePage() {
         </div>
 
         <div className="lk-still-content py-20 sm:py-28 lg:py-32">
-          <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div
+            data-lk-float="slow"
+            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8"
+          >
             <div
               data-lk-reveal=""
               className="flex items-end justify-between pb-4"
             >
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-ivory)]/88 [text-shadow:0_1px_10px_rgba(12,10,8,0.45)]">
-                  Just Landed
+                  03 &nbsp;·&nbsp; Just Landed
                 </p>
-                <h2 className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] [text-shadow:0_2px_18px_rgba(12,10,8,0.45)] sm:text-5xl">
-                  New Arrivals
+                <h2
+                  data-lk-reveal="mask"
+                  data-lk-delay="1"
+                  className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] [text-shadow:0_2px_18px_rgba(12,10,8,0.45)] sm:text-5xl"
+                >
+                  <span className="lk-mask-inner">New Arrivals</span>
                 </h2>
               </div>
               <Link
@@ -319,12 +366,12 @@ export default function HomePage() {
       </section>
 
       {/* Editorial Mid-Banner Split */}
-      <section className="relative z-10 bg-[#191614] py-14 lg:py-20">
+      <section className="lk-curtain-edge relative z-10 bg-[#191614] py-14 lg:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-5 md:grid-cols-2">
             <Link
               href="/shop?category=Knitwear"
-              data-lk-reveal=""
+              data-lk-reveal="curtain"
               data-lk-delay="1"
               className="on-dark group relative flex min-h-[300px] items-end overflow-hidden border border-[var(--lk-ivory)]/15 bg-[var(--lk-espresso)] p-7 sm:min-h-[350px] sm:p-9"
             >
@@ -339,7 +386,10 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-linear-to-t from-[#241214]/82 via-[#2e1618]/36 to-[#241214]/12"
               />
-              <div className="lk-panel-dark relative z-10 w-full p-5 text-[var(--lk-ivory)] sm:p-6">
+              <div
+                data-lk-glass=""
+                className="lk-panel-dark relative z-10 w-full p-5 text-[var(--lk-ivory)] sm:p-6"
+              >
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--lk-ivory)]/85">
                   Autumn Knitwear Edit
                 </p>
@@ -359,7 +409,7 @@ export default function HomePage() {
 
             <Link
               href="/shop?category=Accessories"
-              data-lk-reveal=""
+              data-lk-reveal="curtain"
               data-lk-delay="2"
               className="on-dark group relative flex min-h-[300px] items-end overflow-hidden border border-[var(--lk-ivory)]/15 bg-[var(--lk-charcoal)] p-7 sm:min-h-[350px] sm:p-9"
             >
@@ -374,7 +424,10 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-linear-to-t from-[#161412]/82 via-[#1c1917]/34 to-[#161412]/12"
               />
-              <div className="lk-panel-dark relative z-10 w-full p-5 text-[var(--lk-white)] sm:p-6">
+              <div
+                data-lk-glass=""
+                className="lk-panel-dark relative z-10 w-full p-5 text-[var(--lk-white)] sm:p-6"
+              >
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--lk-ivory)]/85">
                   Small Leather Goods
                 </p>
@@ -395,8 +448,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bestsellers — still dark-olive backdrop, frosted cards scrolling over */}
-      <section className="lk-still-section on-dark bg-[var(--lk-olive-deep)]">
+      {/* 04 Bestsellers — still dark-olive architectural salon backdrop (zero humans) */}
+      <section
+        id="chapter-bestsellers"
+        data-lk-stage=""
+        className="lk-still-section lk-curtain-edge on-dark bg-[var(--lk-olive-deep)]"
+      >
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-bestsellers.jpg"
@@ -414,17 +471,24 @@ export default function HomePage() {
         </div>
 
         <div className="lk-still-content py-20 sm:py-28 lg:py-32">
-          <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div
+            data-lk-float="slow"
+            className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8"
+          >
             <div
               data-lk-reveal=""
               className="flex items-end justify-between pb-4"
             >
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-ivory)]/85 [text-shadow:0_1px_10px_rgba(12,10,8,0.45)]">
-                  House Signatures
+                  04 &nbsp;·&nbsp; House Signatures
                 </p>
-                <h2 className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] [text-shadow:0_2px_18px_rgba(12,10,8,0.45)] sm:text-5xl">
-                  Bestsellers
+                <h2
+                  data-lk-reveal="mask"
+                  data-lk-delay="1"
+                  className="mt-1 font-serif text-3xl text-[var(--lk-ivory)] [text-shadow:0_2px_18px_rgba(12,10,8,0.45)] sm:text-5xl"
+                >
+                  <span className="lk-mask-inner">Bestsellers</span>
                 </h2>
               </div>
               <Link
@@ -457,11 +521,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Interactive Tabbed Archive Showcase */}
-      <CatalogShowcase />
+      {/* 05 Interactive Tabbed Archive Showcase */}
+      <div id="chapter-archive" className="lk-curtain-edge relative z-10">
+        <CatalogShowcase />
+      </div>
 
-      {/* Brand Story & Craftsmanship Specs (House Philosophy) — still atelier backdrop */}
-      <section className="lk-still-section on-dark bg-[var(--lk-espresso)] text-[var(--lk-ivory)]">
+      {/* 06 Brand Story & Craftsmanship Specs (House Philosophy) — still atelier backdrop */}
+      <section
+        id="chapter-philosophy"
+        data-lk-stage=""
+        className="lk-still-section lk-curtain-edge on-dark bg-[var(--lk-espresso)] text-[var(--lk-ivory)]"
+      >
         <div className="lk-still-backdrop">
           <Image
             src="/images/v2/lk-editorial-philosophy.jpg"
@@ -479,17 +549,27 @@ export default function HomePage() {
         </div>
 
         <div className="lk-still-content py-24 sm:py-32 lg:py-36">
-          <div className="mx-auto grid w-full max-w-[1400px] items-end gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+          <div
+            data-lk-float="slow"
+            className="mx-auto grid w-full max-w-[1400px] items-end gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8"
+          >
             <div
               data-lk-reveal=""
+              data-lk-glass=""
               className="lk-panel-dark p-7 shadow-[0_24px_60px_-28px_rgba(10,6,4,0.65)] sm:p-10 lg:col-span-6"
             >
               <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[var(--lk-ivory)]/88">
                 <SparkleAccent className="h-3 w-3" />
-                <span>House Philosophy</span>
+                <span>06 &nbsp;·&nbsp; House Philosophy</span>
               </div>
-              <h2 className="mt-3 font-serif text-3xl leading-tight text-[var(--lk-ivory)] sm:text-5xl">
-                Nothing louder than the fabric itself.
+              <h2
+                data-lk-reveal="mask"
+                data-lk-delay="1"
+                className="mt-3 font-serif text-3xl leading-tight text-[var(--lk-ivory)] sm:text-5xl"
+              >
+                <span className="lk-mask-inner">
+                  Nothing louder than the fabric itself.
+                </span>
               </h2>
               <SwooshDivider className="mt-4 h-3 w-24 text-[var(--lk-ivory)]/70" />
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--lk-ivory)]/92 sm:text-base">
@@ -518,6 +598,7 @@ export default function HomePage() {
                   key={item.title}
                   data-lk-reveal=""
                   data-lk-delay={String(idx + 1)}
+                  data-lk-glass=""
                   className="lk-panel-dark p-5 shadow-[0_20px_48px_-24px_rgba(10,6,4,0.58)] transition-[transform,background-color,border-color] duration-500 ease-out hover:border-[var(--lk-ivory)]/42 hover:bg-[#181310]/62 motion-safe:hover:-translate-y-1.5 sm:p-6"
                 >
                   <span className="block text-[10px] font-medium tracking-[0.22em] text-[var(--lk-ivory)]/70">
@@ -537,7 +618,7 @@ export default function HomePage() {
       </section>
 
       {/* Service Guarantees Strip */}
-      <section className="relative z-10 bg-[#f4f0ea] py-10 sm:py-12">
+      <section className="lk-curtain-edge relative z-10 bg-[#f4f0ea] py-10 sm:py-12">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
             {GUARANTEES.map((item, idx) => {
@@ -547,6 +628,7 @@ export default function HomePage() {
                   key={item.title}
                   data-lk-reveal=""
                   data-lk-delay={String(idx + 1)}
+                  data-lk-glass=""
                   className="lk-panel-light flex items-start gap-3.5 p-4 shadow-[0_12px_30px_-24px_rgba(20,16,14,0.3)] lg:p-6"
                 >
                   <Icon

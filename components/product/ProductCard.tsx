@@ -67,6 +67,7 @@ export function ProductCard({
 
   return (
     <article
+      data-lk-glass={surface !== "solid" ? "" : undefined}
       className={`group flex flex-col border transition-[transform,box-shadow,background-color,border-color] duration-500 ease-out motion-safe:hover:-translate-y-2 ${surfaceClassName}`}
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--lk-grey-100)]">

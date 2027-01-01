@@ -49,7 +49,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--lk-grey-200)]/70 bg-[var(--lk-white)]/92 text-[var(--lk-maroon)] backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--lk-charcoal)]/10 bg-[var(--lk-white)]/80 text-[var(--lk-maroon)] backdrop-blur-md">
       <a
         href="#main-content"
         className="visually-hidden fixed left-4 top-4 z-50 bg-[var(--lk-ivory)] px-4 py-2 text-xs font-medium uppercase tracking-widest text-[var(--lk-maroon)]"
@@ -57,7 +57,7 @@ export function Header() {
         Skip to main content
       </a>
 
-      <p className="bg-[var(--lk-maroon)] py-2 text-center text-xs tracking-wide text-[var(--lk-white)]">
+      <p className="bg-[var(--lk-maroon)]/92 py-2 text-center text-xs tracking-wide text-[var(--lk-white)] backdrop-blur-md">
         Complimentary shipping above ₹15,000 &nbsp; · &nbsp; 14-day returns
       </p>
       <div className="mx-auto flex h-16 max-w-[1480px] items-center justify-between px-3 sm:h-20 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12">

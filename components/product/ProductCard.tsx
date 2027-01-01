@@ -60,14 +60,14 @@ export function ProductCard({
 
   const surfaceClassName =
     surface === "translucent"
-      ? "border-[var(--lk-white)]/70 bg-[var(--lk-white)]/86 backdrop-blur-[6px] shadow-[0_14px_34px_-22px_rgba(28,25,23,0.32)] hover:bg-[var(--lk-white)]/95 hover:shadow-[0_18px_40px_-20px_rgba(28,25,23,0.38)]"
+      ? "border-[var(--lk-white)]/50 bg-[var(--lk-ivory)]/70 backdrop-blur-md shadow-[0_18px_42px_-22px_rgba(14,12,10,0.42)] hover:border-[var(--lk-white)]/80 hover:bg-[var(--lk-white)]/86 hover:shadow-[0_22px_48px_-20px_rgba(14,12,10,0.5)]"
       : surface === "translucent-on-dark"
-        ? "border-[var(--lk-ivory)]/28 bg-[var(--lk-ivory)]/92 backdrop-blur-[8px] shadow-[0_18px_42px_-20px_rgba(10,10,8,0.55)] hover:bg-[var(--lk-white)]/97 hover:shadow-[0_22px_48px_-18px_rgba(10,10,8,0.62)]"
+        ? "border-[var(--lk-ivory)]/35 bg-[var(--lk-ivory)]/74 backdrop-blur-md shadow-[0_22px_48px_-20px_rgba(8,8,6,0.58)] hover:border-[var(--lk-ivory)]/60 hover:bg-[var(--lk-white)]/88 hover:shadow-[0_26px_54px_-18px_rgba(8,8,6,0.68)]"
         : "border-[var(--lk-grey-200)] bg-[var(--lk-white)] hover:shadow-md";
 
   return (
     <article
-      className={`group flex flex-col border transition-[transform,box-shadow,background-color] duration-300 motion-safe:hover:-translate-y-1 ${surfaceClassName}`}
+      className={`group flex flex-col border transition-[transform,box-shadow,background-color,border-color] duration-500 ease-out motion-safe:hover:-translate-y-2 ${surfaceClassName}`}
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--lk-grey-100)]">
         <Link

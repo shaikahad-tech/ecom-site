@@ -18,9 +18,12 @@ export function CatalogShowcase() {
       : PRODUCTS.filter((p) => p.category === activeTab);
 
   return (
-    <section className="bg-[#f8f5f0] py-16 lg:py-20">
+    <section className="bg-[#f4f0ea] py-16 lg:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="lk-reveal flex flex-col items-start justify-between gap-4 border-b border-[var(--lk-grey-200)] pb-4 md:flex-row md:items-end">
+        <div
+          data-lk-reveal=""
+          className="flex flex-col items-start justify-between gap-4 pb-4 md:flex-row md:items-end"
+        >
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--lk-maroon)]">
               Browse the Archive
@@ -47,7 +50,7 @@ export function CatalogShowcase() {
                   className={`min-h-9 border px-4 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
                     active
                       ? "border-[var(--lk-maroon)] bg-[var(--lk-maroon)] text-[var(--lk-ivory)]"
-                      : "border-[var(--lk-grey-400)] bg-[var(--lk-white)]/85 text-[var(--lk-black)] hover:border-[var(--lk-black)] hover:bg-[var(--lk-white)]"
+                      : "border-[var(--lk-grey-400)] bg-[var(--lk-white)]/80 text-[var(--lk-black)] hover:border-[var(--lk-black)] hover:bg-[var(--lk-white)]"
                   }`}
                 >
                   {tab}
@@ -56,14 +59,25 @@ export function CatalogShowcase() {
             })}
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          data-lk-reveal="rule"
+          className="h-px w-full bg-[var(--lk-charcoal)]/15"
+        />
 
-        <div className="lk-reveal mt-6 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-          {items.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          {items.map((product, idx) => (
+            <div
+              key={product.id}
+              data-lk-reveal=""
+              data-lk-delay={String((idx % 4) + 1)}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10 text-center" data-lk-reveal="">
           <Link
             href={activeTab === "All" ? "/shop" : `/shop?category=${activeTab}`}
             className="inline-flex border border-[var(--lk-black)] bg-[var(--lk-white)]/70 px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--lk-black)] transition-colors hover:bg-[var(--lk-black)] hover:text-[var(--lk-white)]"
